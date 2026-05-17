@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AB Club — Programa de Fidelización Sport AB</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lime: #C8E600;
+    --lime-dark: #9BB800;
+    --bg: #0A0A0A;
+    --bg-card: #111111;
+    --bg-card-alt: #161616;
+    --text: #FFFFFF;
+    --text-muted: #8A8A8A;
+    --bronze: #CD7F32;
+    --silver: #C0C0C0;
+    --gold: #FFD700;
+    --platinum: #E5E4E2;
+    --radius: 12px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40%; left: -20%;
+    width: 140%; height: 180%;
+    background: radial-gradient(ellipse at 30% 20%, rgba(200,230,0,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 80%, rgba(200,230,0,0.04) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 200px;
+    background: linear-gradient(to top, var(--bg), transparent);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,230,0,0.1);
+    border: 1px solid rgba(200,230,0,0.25);
+    border-radius: 40px;
+    padding: 8px 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 32px;
+    animation: fadeDown 0.8s ease-out;
+  }
+  .hero-badge::before { content: '★'; font-size: 0.9rem; }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    animation: fadeUp 0.8s ease-out 0.1s both;
+  }
+  .hero h1 .accent { color: var(--lime); }
+  .hero .tagline {
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    font-weight: 300;
+    color: var(--text-muted);
+    max-width: 540px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s ease-out 0.2s both;
+  }
+  .hero .tagline strong { color: var(--text); font-weight: 600; }
+  .cta-group {
+    display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.8s ease-out 0.3s both;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 16px 36px; border-radius: 60px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    text-decoration: none; cursor: pointer; border: none;
+    transition: all 0.3s ease;
+  }
+  .btn-primary { background: var(--lime); color: #000; }
+  .btn-primary:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(200,230,0,0.3); }
+  .btn-ghost { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.2); }
+  .btn-ghost:hover { border-color: var(--lime); color: var(--lime); }
+
+  /* ── STATS ── */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.05);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .stat { padding: 40px 24px; text-align: center; background: var(--bg); }
+  .stat-number { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; color: var(--lime); line-height: 1; }
+  .stat-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-top: 8px; }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 24px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--lime); margin-bottom: 12px; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1; margin-bottom: 20px; }
+  .section-desc { font-size: 1rem; font-weight: 300; color: var(--text-muted); max-width: 600px; margin-bottom: 60px; }
+
+  /* ── BENEFITS ── */
+  .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .benefit-card {
+    background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius); padding: 36px 28px;
+    transition: all 0.3s ease; position: relative; overflow: hidden;
+  }
+  .benefit-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--lime), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .benefit-card:hover { border-color: rgba(200,230,0,0.2); transform: translateY(-4px); }
+  .benefit-card:hover::before { opacity: 1; }
+  .benefit-icon {
+    width: 48px; height: 48px; background: rgba(200,230,0,0.1);
+    border-radius: 12px; display: flex; align-items: center;
+    justify-content: center; font-size: 1.4rem; margin-bottom: 20px;
+  }
+  .benefit-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 1px; margin-bottom: 10px; }
+  .benefit-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── TIERS ── */
+  .tiers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+  .tier-card {
+    background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius); padding: 36px 28px; text-align: center;
+    transition: all 0.3s ease;
+  }
+  .tier-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+  .tier-medal { font-size: 3rem; margin-bottom: 16px; display: block; }
+  .tier-name { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 2px; margin-bottom: 4px; }
+  .tier-card.bronze .tier-name { color: var(--bronze); }
+  .tier-card.silver .tier-name { color: var(--silver); }
+  .tier-card.gold .tier-name { color: var(--gold); }
+  .tier-card.platinum .tier-name { color: var(--platinum); }
+  .tier-card.bronze { border-bottom: 3px solid var(--bronze); }
+  .tier-card.silver { border-bottom: 3px solid var(--silver); }
+  .tier-card.gold { border-bottom: 3px solid var(--gold); }
+  .tier-card.platinum { border-bottom: 3px solid var(--platinum); }
+  .tier-req { font-size: 0.7rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 20px; }
+  .tier-perks { list-style: none; text-align: left; }
+  .tier-perks li {
+    font-size: 0.82rem; color: var(--text-muted); padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .tier-perks li::before { content: '✓'; color: var(--lime); font-weight: 700; flex-shrink: 0; }
+
+  /* ── FORM ── */
+  #registro { background: linear-gradient(180deg, var(--bg) 0%, #0D0D0D 100%); }
+  .form-wrapper {
+    max-width: 560px; margin: 0 auto;
+    background: var(--bg-card); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 48px 40px; position: relative;
+  }
+  .form-wrapper::before {
+    content: ''; position: absolute; top: -1px; left: 30%; right: 30%;
+    height: 3px; background: linear-gradient(90deg, transparent, var(--lime), transparent);
+    border-radius: 0 0 4px 4px;
+  }
+  .form-wrapper h2 { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; text-align: center; margin-bottom: 8px; }
+  .form-wrapper .form-sub { text-align: center; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 36px; }
+  .form-gift {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(200,230,0,0.08); border: 1px solid rgba(200,230,0,0.15);
+    border-radius: 10px; padding: 14px 18px; margin-bottom: 32px;
+  }
+  .form-gift-icon { font-size: 1.6rem; }
+  .form-gift p { font-size: 0.8rem; color: var(--lime); font-weight: 500; }
+  .form-gift p strong { color: var(--text); }
+  .field { margin-bottom: 20px; }
+  .field label {
+    display: block; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 8px;
+  }
+  .field label .req { color: #E24B4A; margin-left: 2px; }
+  .field input, .field select {
+    width: 100%; padding: 14px 16px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; color: var(--text);
+    font-family: 'Montserrat', sans-serif; font-size: 0.9rem;
+    transition: border-color 0.3s; outline: none;
+    -webkit-appearance: none;
+  }
+  .field input:focus, .field select:focus {
+    border-color: var(--lime);
+    box-shadow: 0 0 0 3px rgba(200,230,0,0.08);
+  }
+  .field input::placeholder { color: rgba(255,255,255,0.2); }
+  .field select option { background: #1a1a1a; color: var(--text); }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field-hint { font-size: 0.7rem; color: var(--text-muted); margin-top: 4px; font-style: italic; }
+  .form-divider { height: 1px; background: rgba(255,255,255,0.06); margin: 28px 0; }
+  .optional-tag {
+    font-size: 0.6rem; background: rgba(255,255,255,0.06);
+    padding: 2px 8px; border-radius: 4px; margin-left: 8px;
+    font-weight: 400; letter-spacing: 0; text-transform: uppercase; vertical-align: middle;
+  }
+  .consent { display: flex; align-items: flex-start; gap: 12px; margin: 28px 0; }
+  .consent input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--lime); flex-shrink: 0; margin-top: 2px; }
+  .consent label { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+  .consent a { color: var(--lime); text-decoration: none; }
+  .form-submit {
+    width: 100%; padding: 18px; background: var(--lime); color: #000;
+    border: none; border-radius: 60px;
+    font-family: 'Montserrat', sans-serif; font-size: 0.85rem;
+    font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s ease;
+  }
+  .form-submit:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(200,230,0,0.3); }
+  .form-footer { text-align: center; margin-top: 20px; font-size: 0.72rem; color: rgba(255,255,255,0.25); }
+
+  /* ── FOOTER ── */
+  footer { text-align: center; padding: 60px 24px; border-top: 1px solid rgba(255,255,255,0.04); }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 4px; margin-bottom: 8px; }
+  .footer-logo .accent { color: var(--lime); }
+  footer p { font-size: 0.75rem; color: var(--text-muted); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── SUCCESS MESSAGE ── */
+  .success-msg {
+    display: none; text-align: center; padding: 40px;
+  }
+  .success-msg h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--lime); margin-bottom: 12px; }
+  .success-msg p { color: var(--text-muted); font-size: 0.9rem; }
+
+  @media (max-width: 640px) {
+    section { padding: 60px 16px; }
+    .form-wrapper { padding: 32px 20px; }
+    .field-row { grid-template-columns: 1fr; }
+    .tiers-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="hero-badge">Programa de Fidelización</div>
+  <h1><span class="accent">AB</span> CLUB</h1>
+  <p class="tagline">
+    Únete al club y empieza a ganar desde tu primera compra. <strong>Descuentos, experiencias VIP, regalos exclusivos</strong> y mucho más — todo por ser parte de la comunidad Sport AB.
+  </p>
+  <div class="cta-group">
+    <a href="#registro" class="btn btn-primary">Únete gratis →</a>
+    <a href="#niveles" class="btn btn-ghost">Ver niveles</a>
+  </div>
+</section>
+
+<!-- ═══════ STATS ═══════ -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-number">5%</div><div class="stat-label">Dto. primera compra</div></div>
+  <div class="stat"><div class="stat-number">4</div><div class="stat-label">Niveles exclusivos</div></div>
+  <div class="stat"><div class="stat-number">x2.5</div><div class="stat-label">Puntos máx. por €</div></div>
+  <div class="stat"><div class="stat-number">🎁</div><div class="stat-label">Regalo de bienvenida</div></div>
+</div>
+
+<!-- ═══════ BENEFITS ═══════ -->
+<section id="beneficios">
+  <div class="container">
+    <div class="section-label">¿Por qué unirte?</div>
+    <h2 class="section-title">Más lealtad. Más valor.<br>Más futuro.</h2>
+    <p class="section-desc">AB Club recompensa cada compra, cada interacción y cada logro. Cuanto más entrenas con nosotros, más ganas.</p>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">💰</div>
+        <h3>Descuentos Exclusivos</h3>
+        <p>Desde un 5% en tu primera compra hasta un 20% permanente para miembros Platino. Promociones flash solo para miembros.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">⭐</div>
+        <h3>Puntos por Cada Compra</h3>
+        <p>Acumula puntos con cada pedido. Sube de nivel y desbloquea multiplicadores: hasta x2.5 puntos por euro gastado.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🏆</div>
+        <h3>Retos y Eventos</h3>
+        <p>Challenges mensuales, sorteos, eventos deportivos exclusivos y experiencias VIP con atletas y embajadores de la marca.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🚀</div>
+        <h3>Acceso Anticipado</h3>
+        <p>Sé el primero en descubrir nuevos lanzamientos, colecciones limitadas y productos antes de que lleguen a la tienda.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ TIERS ═══════ -->
+<section id="niveles" style="background: var(--bg-card-alt);">
+  <div class="container">
+    <div class="section-label">Niveles del programa</div>
+    <h2 class="section-title">Cuanto más juegas,<br>más ganas.</h2>
+    <p class="section-desc">Avanza de nivel automáticamente según tus puntos acumulados al año. Cada nivel desbloquea nuevas recompensas.</p>
+    <div class="tiers-grid">
+      <div class="tier-card bronze">
+        <span class="tier-medal">🥉</span>
+        <div class="tier-name">Bronce</div>
+        <div class="tier-req">Registro gratuito</div>
+        <ul class="tier-perks">
+          <li>Diadema deportiva de bienvenida</li>
+          <li>5% dto. primera compra</li>
+          <li>Cupón 10% de cumpleaños</li>
+          <li>Newsletter semanal con tips</li>
+          <li>Retos básicos en la app</li>
+        </ul>
+      </div>
+      <div class="tier-card silver">
+        <span class="tier-medal">🥈</span>
+        <div class="tier-name">Plata</div>
+        <div class="tier-req">500 pts / año</div>
+        <ul class="tier-perks">
+          <li>10% fijo en ropa y accesorios</li>
+          <li>1,5 pts por cada € gastado</li>
+          <li>Acceso anticipado 24h a promos</li>
+          <li>Invitación a eventos deportivos</li>
+          <li>Sorteos mensuales exclusivos</li>
+        </ul>
+      </div>
+      <div class="tier-card gold">
+        <span class="tier-medal">🥇</span>
+        <div class="tier-name">Oro</div>
+        <div class="tier-req">1.500 pts / año</div>
+        <ul class="tier-perks">
+          <li>15% dto. permanente en todo</li>
+          <li>Envío gratuito ilimitado</li>
+          <li>2 pts por cada € gastado</li>
+          <li>Tarjeta regalo de 15€</li>
+          <li>Clases premium online gratis</li>
+        </ul>
+      </div>
+      <div class="tier-card platinum">
+        <span class="tier-medal">💎</span>
+        <div class="tier-name">Platino</div>
+        <div class="tier-req">3.000+ pts / año</div>
+        <ul class="tier-perks">
+          <li>20% dto. + rebajas privadas</li>
+          <li>Pack premium anual de regalo</li>
+          <li>2,5 pts por cada € gastado</li>
+          <li>Coach personal trimestral</li>
+          <li>Experiencias VIP con atletas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ REGISTRATION FORM — CONNECTED TO ZOHO CRM ═══════ -->
+<section id="registro">
+  <div class="container">
+    <div class="form-wrapper">
+      <h2>Únete a <span style="color:var(--lime)">AB Club</span></h2>
+      <p class="form-sub">Registro gratuito · Empieza en nivel Bronce al instante</p>
+
+      <div class="form-gift">
+        <span class="form-gift-icon">🎁</span>
+        <p><strong>Regalo de bienvenida:</strong> Diadema deportiva gratis + 5% de descuento en tu primera compra</p>
+      </div>
+
+      <!-- ZOHO CRM FORM — Do not remove hidden fields -->
+      <form id="webform990333000000614276"
+            action="https://crm.zoho.eu/crm/WebToContactForm"
+            name="WebToContacts990333000000614276"
+            method="POST"
+            onSubmit='javascript:document.charset="UTF-8"; return checkMandatory990333000000614276()'
+            accept-charset="UTF-8">
+
+        <!-- Zoho hidden fields — DO NOT REMOVE -->
+        <input type="text" style="display:none;" name="xnQsjsdp" value="baebfeef97599ba98c68a26a4a2f3539d7949beb614a141419ddf8b3a41898fe">
+        <input type="hidden" name="zc_gad" id="zc_gad" value="">
+        <input type="text" style="display:none;" name="xmIwtLD" value="70576a6d362946abd6e357cfceb8e8fb3b0d37eecaf24018333a3c5271eb18ccb3f857f5d42fba55911decdfe1738a64">
+        <input type="text" style="display:none;" name="actionType" value="Q29udGFjdHM=">
+        <input type="text" style="display:none;" name="returnURL" value="null">
+        <input type="text" type="hidden" style="display:none;" name="aG9uZXlwb3Q" value="">
+
+        <!-- Visible form fields -->
+        <div class="field-row">
+          <div class="field">
+            <label for="First_Name">Nombre</label>
+            <input type="text" id="First_Name" name="First Name" maxlength="40" placeholder="Tu nombre" required>
+          </div>
+          <div class="field">
+            <label for="Last_Name">Apellidos <span class="req">*</span></label>
+            <input type="text" id="Last_Name" name="Last Name" maxlength="80" placeholder="Tus apellidos" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="Email">Email</label>
+          <input type="email" id="Email" name="Email" ftype="email" maxlength="100" placeholder="tu@email.com" required>
+        </div>
+
+        <div class="field">
+          <label for="Date_of_Birth">Fecha de nacimiento</label>
+          <input type="date" id="Date_of_Birth" name="Date of Birth" required>
+          <p class="field-hint">Para enviarte tu cupón de cumpleaños 🎂</p>
+        </div>
+
+        <div class="form-divider"></div>
+
+        <!-- CAMPO DE BIFURCACIÓN — Deporte favorito -->
+        <div class="field">
+          <label for="CONTACTCF1">¿Cuál es tu deporte favorito? <span class="optional-tag">Opcional</span></label>
+          <select id="CONTACTCF1" name="CONTACTCF1">
+            <option value="-None-">— Selecciona —</option>
+            <option value="Running / Trail">🏃 Running / Trail</option>
+            <option value="Fitness / Gym">🏋️ Fitness / Gym</option>
+            <option value="Yoga / Pilates">🧘 Yoga / Pilates</option>
+            <option value="Deportes de equipo">⚽ Deportes de equipo</option>
+            <option value="Outdoor / Aventura">🏔️ Outdoor / Aventura</option>
+          </select>
+          <p class="field-hint">Personalizaremos tu experiencia según tu deporte</p>
+        </div>
+
+        <div class="consent">
+          <input type="checkbox" id="privacy" required>
+          <label for="privacy">Acepto la <a href="#">política de privacidad</a> y los <a href="#">términos y condiciones</a> del programa AB Club.</label>
+        </div>
+
+        <button type="submit" class="form-submit" id="formsubmit">🚀 Unirme a AB Club</button>
+        <p class="form-footer">Sin compromiso · Cancela cuando quieras · No aplica en outlet</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <div class="footer-logo"><span class="accent">AB</span> CLUB</div>
+  <p>Más lealtad. Más valor. Más futuro.</p>
+  <p style="margin-top:8px;">© 2026 Sport AB. Todos los derechos reservados.</p>
+</footer>
+
+<!-- Zoho form validation scripts -->
+<script>
+  function validateEmail990333000000614276(){
+    var form = document.forms['WebToContacts990333000000614276'];
+    var emailFld = form.querySelectorAll('[ftype=email]');
+    for(var i = 0; i < emailFld.length; i++){
+      var emailVal = emailFld[i].value;
+      if((emailVal.replace(/^\s+|\s+$/g,'')).length != 0){
+        var atpos = emailVal.indexOf('@');
+        var dotpos = emailVal.lastIndexOf('.');
+        if(atpos < 1 || dotpos < atpos + 2 || dotpos + 2 >= emailVal.length){
+          alert('Introduce una dirección de email válida.');
+          emailFld[i].focus();
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+
+  function checkMandatory990333000000614276(){
+    var mndFileds = new Array('Last Name');
+    var fldLangVal = new Array('Apellidos');
+    for(var i = 0; i < mndFileds.length; i++){
+      var fieldObj = document.forms['WebToContacts990333000000614276'][mndFileds[i]];
+      if(fieldObj){
+        if(((fieldObj.value).replace(/^\s+|\s+$/g,'')).length == 0){
+          alert(fldLangVal[i] + ' no puede estar vacío.');
+          fieldObj.focus();
+          return false;
+        }
+      }
+    }
+    if(!validateEmail990333000000614276()){
+      return false;
+    }
+
+    // Format date for Zoho (DD/MM/YYYY)
+    var dateField = document.getElementById('Date_of_Birth');
+    if(dateField && dateField.value){
+      var parts = dateField.value.split('-');
+      if(parts.length === 3){
+        dateField.value = parts[2] + '/' + parts[1] + '/' + parts[0];
+      }
+    }
+
+    document.querySelector('.form-submit').setAttribute('disabled', true);
+    document.querySelector('.form-submit').textContent = 'Enviando...';
+    return true;
+  }
+</script>
+
+<!-- Zoho Analytics Tracking — Do not remove -->
+<script id="wf_anal" src="https://crm.zohopublic.eu/crm/WebFormAnalyticsServeServlet?rid=8f4ccfaa5ac775cd58bd20c86cd1f2a7d7de864453ff19a3f3df01dced04af8962514f85f433274436f97ec59ff503e4gid4638990ad208e5c027df8aac3bc10e6cc7c669e5b70c1951d83cfa474fad00cdgid3c6b1154db9af8ccbd9e4e1e10a0bae4657732f493cb83c58488e24b5a8e0796gidc935be600472eb5d27649a63eca63f797deedabe668e4a739ea1c1e5f7601f74&tw=605254c039f7db594e10eb3ca00e1e26c9d7a7715336a5c7f379c03c521d9760"></script>
+
+</body>
+</html>
